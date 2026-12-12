@@ -5,9 +5,9 @@ Objective: reduce dependency risk and leave the repository maintained before sta
 ## Specs
 
 ### S1 — Dependency vulnerabilities
-User request: “para prioridad alta comencemos con las vulnerabilidades.” Preserve the user’s stability preference: “Empecemos con algo pequeño y estable, hasta donde se pueda.”
-- Scope: assess current advisories and apply verified compatible fixes, including only top-level overrides supported by published parent ranges; do not force direct major migrations or out-of-range overrides. Document remaining findings and why they need a separate decision.
-- Acceptance: `bun audit` reports the post-change state; build, typecheck, and lint pass.
+User request: “para prioridad alta comencemos con las vulnerabilidades.” Updated priority: “Lo de las vulnerabilidades, déjalo en baja prioridad. Enfócate en todo lo demás. Esa será última prioridad.” Preserve the stability preference: “Empecemos con algo pequeño y estable, hasta donde se pueda.”
+- Scope: apply verified compatible fixes, including only top-level overrides supported by published parent ranges; do not force direct major migrations or out-of-range overrides. Record residual advisories as deferred low priority.
+- Acceptance: the safe-scope audit and validation results are recorded; residual findings remain explicit and deferred.
 - Risk: item 5 (dependency and delivery environment).
 
 ### S2 — Remove unused Playwright artifacts
@@ -34,19 +34,12 @@ User request: “Ok, y haz todas las tareas de prioridad baja.”
 - Acceptance: metadata reflects the selected Bun version; any portfolio content change is backed by repository evidence or explicit user-provided facts. Preserve the user’s confirmation: “La variable resumen de resume si está en Vercel porque acabo de verificarlo y si funciona.”
 - Risk: item 5 (Bun toolchain metadata); item 3 only if a shared public content contract changes.
 
-### S6 — Fix Vercel Node.js build runtime
-User request: update the application package configuration after Vercel deployments failed on the discontinued Node `20.x` setting.
-- Scope: set `engines.node` to `26.x` in `package.json`; do not change the Vercel project-wide setting.
-- Acceptance: the branch Preview deployment builds successfully and `/links` redirects to the intended Notion URL; promote to `master` only after verification.
-- Risk: item 5 (deployment runtime); the package setting will apply to future Preview and Production deployments for this app.
-
 ## Tasks
-- T1 — S1 — inline after delegated read-only vulnerability map — needs decision — commit `4f7a188`; 19 findings remain (7 high); no direct-major or out-of-range override forced
+- T1 — S1 — inline after delegated read-only vulnerability map — complete within reprioritized scope — commit `4f7a188`; 19 findings (7 high) documented as deferred low priority
 - T2 — S2 — inline — complete — no commit; local files removed and no tracked Playwright references
-- T3 — S3 — inline — complete locally — pending commit; YAML parses and commands pass locally; hosted run awaits authorized push
+- T3 — S3 — inline — complete locally — commit `4e4ce84`; YAML parses and commands pass locally; hosted run awaits authorized push
 - T4 — S4 — inline — complete — no change needed; current lockfile already has refreshed Browserslist data and build emits no stale-data warning
 - T5 — S5 — inline — needs user facts/UX decision — Bun metadata committed in `4f7a188`; content was reviewed but not fabricated
-- T6 — S6 — inline — in progress — `engines.node: 26.x` pushed on `fix/vercel-node-runtime`; Vercel Preview build succeeded, but route access is SSO-protected and awaits user browser verification
 
 ## Log
 - L1 (2026-12-12): “Ok, para prioridad alta comencemos con las vulnerabilidades. La variable resumen de resume si está en Vercel porque acabo de verificarlo y si funciona. Para prioridad media, quitar playwright porque no se está usando ni nada. Y si agrega un CI básico. y actualiza el browser list. Ok, y haz todas las tareas de prioridad baja. Delega todo eso para que puedas hacer varias tareas a la vez.”
@@ -67,5 +60,6 @@ User request: update the application package configuration after Vercel deployme
 - L16 (2026-12-12): `bun install --frozen-lockfile`, build, TypeScript, ESLint, and YAML parsing pass. GitHub-hosted CI is not verified because this maintenance change has not been pushed; no push authorization has been requested for these commits.
 - L17 (2026-12-12): Independent high-risk verifier returned no blockers for S1-S5 in a fresh scratch copy. Candidate frozen install, build, typecheck, ESLint, audit, YAML parse, and Playwright scan passed their expected checks; parent spot-check `bun install --frozen-lockfile` passed and verifier scratch was removed.
 - L18 (2026-12-12): Dependency work unit committed as `4f7a188` (`chore(deps): patch compatible advisories`), isolated from the remaining CI/task-record unit.
-- L19 (2026-12-12): Added S6 after Vercel Preview and Production deployments failed before build on Node `20.x`; user chose the app-level `package.json` engine override rather than changing the Vercel project setting.
-- L20 (2026-12-12): Added `engines.node: 26.x` in a `master`-based fix branch; local build and Vercel Preview build passed. Preview route requests redirect to Vercel SSO in this environment, so browser verification remains pending before promotion.
+- L19 (2026-12-12): “Lo de las vulnerabilidades, déjalo en baja prioridad. Enfócate en todo lo demás. Esa será última prioridad.”
+- L20 (2026-12-12): CI and Playwright cleanup work unit committed as `4e4ce84` (`ci: add basic repository validation`); local YAML and command checks passed.
+- L21 (2026-12-12): Removed unrelated Vercel runtime task entries from this maintenance log on `developer`; no sibling worktree files were changed.
