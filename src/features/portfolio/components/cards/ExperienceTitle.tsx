@@ -14,7 +14,7 @@ const ExperienceTitle = () => (
 		<h1 className='experienceTitle__title'>
 			{[firstPart, secondPart].map((item, indexMain) =>
 				item.map((letter, i) => (
-					<div key={i} className={indexMain !== 1 ? '' : 'text-dodger-blue-700'}>
+					<div key={`${indexMain}-${i}`} className={indexMain !== 1 ? '' : 'text-dodger-blue-700'}>
 						{letter}
 					</div>
 				))

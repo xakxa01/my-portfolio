@@ -24,8 +24,8 @@ const ExperienceComponent = (exp: IExperience) => (
 			<p className='h-full md:text-sm'>{exp.description}</p>
 			<div className="experiences__bottomContainer">
 				<ul className='experiences__skills__container' aria-label='Experience technologies'>
-					{exp.skills?.map((Skill, i) => (
-						<li className='experiences__skill' key={`experience-skill-${exp.enterprise}-${i}`}>
+					{exp.skills?.map((Skill) => (
+						<li className='experiences__skill' key={`${exp.enterprise}-${Skill.name}`}>
 							<Skill size={30} aria-hidden />
 						</li>
 					))}
