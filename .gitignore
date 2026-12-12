@@ -15,7 +15,6 @@ dist-ssr
 output
 .atl
 .serena
-scripts/playwright
 
 # Editor directories and files
 .vscode/*
