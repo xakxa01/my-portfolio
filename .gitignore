@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+output
+.atl
+.serena
+scripts/playwright
 
 # Editor directories and files
 .vscode/*
