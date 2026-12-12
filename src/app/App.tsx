@@ -8,6 +8,11 @@ import '@/styles/globals/app.css'
 const App = () => {
   const resumeVersion = import.meta.env.VITE_CLOUDINARY_RESUME_VERSION;
 
+  if (window.location.pathname === "/links") {
+    window.location.replace("https://xakxa.notion.site/434b2f5a4f4f806f80b0d000f0b02324?v=434b2f5a4f4f802789cb000cbefade40");
+    return null;
+  }
+
   if (window.location.pathname === "/resume" && resumeVersion) {
     const resumeUrl = `https://res.cloudinary.com/dsxzqfpza/image/upload/${resumeVersion}/resume.pdf`;
     window.location.replace(resumeUrl);

@@ -65,8 +65,8 @@ const ProjectComponent = (pro: IProject) => (
 
 			<div className="projects__bottomContainer">
 				<ul className='projects__skills__container' aria-label='Project technologies'>
-					{pro.skills?.map((Skill, i) => (
-						<li className='projects__skill' key={`project-skill-${pro.title}-${i}`}>
+					{pro.skills?.map((Skill) => (
+						<li className='projects__skill' key={`${pro.title}-${Skill.name}`}>
 							<Skill size={30} aria-hidden />
 						</li>
 					))}

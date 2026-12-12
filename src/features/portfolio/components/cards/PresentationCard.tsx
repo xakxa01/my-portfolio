@@ -11,7 +11,7 @@ const PresentationCard = () => (
 		<main className='presentationCard__mainContent'>
 			<h1 className='presentationCard__title'>
 				{splitTitle.map((letter, i) => (
-					<span key={i} className='presentationCard__letter' >
+					<span key={`${i}-${letter}`} className='presentationCard__letter' >
 						{letter}
 					</span>
 				))}

@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+output
+.atl
+.serena
 
 # Editor directories and files
 .vscode/*

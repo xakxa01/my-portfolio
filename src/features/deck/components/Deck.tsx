@@ -55,7 +55,7 @@ const Deck = () => {
 		{props.map(({ x, y, rot, scale }, i: number) => (
 			<animated.div
 				className='deck__stack'
-				key={i}
+				key={cards[i].name}
 				style={{
 					x,
 					y,

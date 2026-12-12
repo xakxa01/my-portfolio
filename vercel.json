@@ -3,6 +3,10 @@
     {
       "source": "/resume",
       "destination": "/"
+    },
+    {
+      "source": "/links",
+      "destination": "/"
     }
   ]
 }
